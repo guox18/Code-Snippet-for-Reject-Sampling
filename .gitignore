@@ -1,0 +1,55 @@
+
+scripts/
+results/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing outputs
+test/*/
+test/rejection_sampling_output/
+test/*.jsonl
+test/*.json
+
+# Checkpoint files
+.*.checkpoint
+.checkpoints-*/
+
+# Output files
+*.jsonl
+*.json
+*.parquet
+!judge/judge_template.j2
+
+# Logs
+*.log
+debug*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
