@@ -1,0 +1,23 @@
+"""
+公共代码模块
+
+包含项目中可复用的核心组件
+"""
+
+from .api_agent import SimpleAPIAgent
+from .judge_adapter import JudgeAdapter
+from .data_processor_adapter import DataProcessorAdapter
+from .checkpoint_manager import CheckpointManager, SimpleCheckpointManager
+from .multiprocess_handler import MultiProcessHandlerWithCheckpoint
+from .base_judge import BaseJudge, normalize_judge_result
+
+__all__ = [
+    "SimpleAPIAgent",
+    "JudgeAdapter",
+    "DataProcessorAdapter",
+    "CheckpointManager",
+    "SimpleCheckpointManager",
+    "MultiProcessHandlerWithCheckpoint",
+    "BaseJudge",
+    "normalize_judge_result",
+]
