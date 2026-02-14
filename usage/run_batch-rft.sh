@@ -27,7 +27,7 @@ output_dir="${PROJECT_ROOT}/../results/gptoss"
 # EARLY_STOP_ATTEMPTS=2              # 早停尝试次数
 # BATCH_SIZE=100                    # 批处理大小
 # SAVE_FREQUENCY=2000                 # 保存频率
-# MAX_WORKERS=256                     # 最大工作线程数
+# MAX_WORKERS=128                     # 最大工作线程数
 
 # 快速测试
 NUM_PROMPTS=30000                   # 处理的prompt数量
@@ -37,7 +37,7 @@ MAX_ATTEMPTS=8                     # 最大尝试次数
 EARLY_STOP_ATTEMPTS=2              # 早停尝试次数
 BATCH_SIZE=20                    # 批处理大小
 SAVE_FREQUENCY=2000                 # 保存频率
-MAX_WORKERS=256                     # 最大工作线程数
+MAX_WORKERS=128                     # 最大工作线程数
 
 # Judge配置
 JUDGE_MODULE="judge_llms.llm_judge_snippet"

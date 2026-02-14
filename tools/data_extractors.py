@@ -80,9 +80,8 @@ def extract_ground_truth_dict(item: Dict[str, Any]) -> Dict[str, str]:
     origin_question = ""
     gold_target = ""
 
-    if "question" in item:
-        origin_question = item["question"]
+    if "messages" in item:
+        origin_question = extract_prompt_from_messages(item)
     if "answer" in item:
         gold_target = item["answer"]
-
     return {"origin_question": origin_question, "gold_target": gold_target}

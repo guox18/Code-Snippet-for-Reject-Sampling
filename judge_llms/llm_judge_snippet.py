@@ -277,7 +277,7 @@ class LLMJudge:
     def close(self):
         """关闭 OpenAI client 连接"""
         try:
-            if hasattr(self.client, "close"):
+            if hasattr(self, "client") and hasattr(self.client, "close"):
                 self.client.close()
         except Exception as e:
             print(f"⚠️  关闭 Judge client 时出错: {e}")

@@ -48,6 +48,7 @@ import os
 import json
 import argparse
 import concurrent.futures
+import threading
 from typing import List, Dict, Any, Iterator, Tuple, Optional
 from tqdm import tqdm
 
@@ -94,6 +95,7 @@ class MultiResponseGenerator:
         self.responses_per_prompt = responses_per_prompt
         self.max_attempts = max_attempts
         self.early_stop_attempts = early_stop_attempts
+        self.stop_flag = threading.Event()  # 全局停止标志
 
     def generate_responses(
         self, conversation: List[Dict[str, str]], ground_truth: Any, prompt_id: str = ""
@@ -125,6 +127,10 @@ class MultiResponseGenerator:
         early_stopped = False
 
         for attempt in range(self.max_attempts):
+            # 检查全局停止标志
+            if self.stop_flag.is_set():
+                break
+
             num_attempts += 1
 
             # 调用模型推理
@@ -161,10 +167,10 @@ class MultiResponseGenerator:
                 judge_failures += 1
                 consecutive_failures += 1
 
-                # 早停检查：如果连续失败太多次且还没有任何成功
+                # 早停检查：如果连续失败太多次
                 if (
                     consecutive_failures >= self.early_stop_attempts
-                    and len(responses) == 0
+                    # and len(responses) == 0
                 ):
                     early_stopped = True
                     break
@@ -323,7 +329,7 @@ def main():
         "--early_stop_attempts",
         type=int,
         default=5,
-        help="早停尝试次数：连续失败多少次后放弃（默认: 5）",
+        help="早停尝试次数：连续失败多少次后放弃（默认: 5）, 与当前已成功次数无关",
     )
 
     # 批处理参数
@@ -581,9 +587,11 @@ def main():
                             and stats["complete"] >= args.max_successful_outputs
                         ):
                             print(
-                                f"\n🎯 已达到成功产出目标 ({args.max_successful_outputs} 条)，提前结束批次处理"
+                                f"\n🎯 已达到成功产出目标 ({args.max_successful_outputs} 条)，立即停止所有任务"
                             )
                             reached_output_target = True
+                            # 设置停止标志，让正在执行的任务尽快退出
+                            generator.stop_flag.set()
 
                     except Exception as e:
                         print(f"\n⚠️  处理第 {index} 条时发生错误: {e}")
@@ -597,12 +605,14 @@ def main():
                             processed_count + stats["total_processed"], index
                         )
 
-                    # 如果达到目标，提前退出循环
+                    # 如果达到目标，立即退出循环并停止executor
                     if reached_output_target:
                         # 取消所有未完成的任务
                         for f in future_to_task:
                             if not f.done():
                                 f.cancel()
+                        # 强制关闭executor，不等待正在执行的任务
+                        executor.shutdown(wait=False)
                         break
 
         # 批次处理完成，显示进度
