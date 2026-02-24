@@ -24,7 +24,13 @@ MODEL_CONFIG = {
         "temperature": 0.8,
     },
     "dv31": {
-        "api_url": "http://10.102.249.62:21001/v1",
+        "api_url": "http://10.102.250.84:21001/v1",
+        "model_name": "dv31",
+        "max_tokens": 8192,
+        "temperature": 1.2,
+    },
+    "dv31_local": {
+        "api_url": "http://127.0.0.1:30001/v1",
         "model_name": "dv31",
         "max_tokens": 8192,
         "temperature": 1.2,
