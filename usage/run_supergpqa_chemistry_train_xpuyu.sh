@@ -28,12 +28,16 @@ EPOCHS_R1="${EPOCHS_R1:-8}"
 EPOCHS_R2="${EPOCHS_R2:-8}"
 EPOCHS_R4="${EPOCHS_R4:-8}"
 EPOCHS_R8="${EPOCHS_R8:-8}"
+EPOCHS_R16="${EPOCHS_R16:-8}"
+EPOCHS_R32="${EPOCHS_R32:-8}"
 
 # HF checkpoint policy by response bucket
 HF_INTERVAL_R1="${HF_INTERVAL_R1:--1}"
 HF_INTERVAL_R2="${HF_INTERVAL_R2:-0.5}"
 HF_INTERVAL_R4="${HF_INTERVAL_R4:-0.25}"
 HF_INTERVAL_R8="${HF_INTERVAL_R8:-0.125}"
+HF_INTERVAL_R16="${HF_INTERVAL_R16:-0.0625}"
+HF_INTERVAL_R32="${HF_INTERVAL_R32:-0.03125}"
 
 LR="${LR:-5e-6}"
 LR_MIN="${LR_MIN:-5e-7}"
@@ -86,6 +90,14 @@ for R in "${R_LIST[@]}"; do
     8)
       EPOCHS="$EPOCHS_R8"
       HF_INTERVAL="$HF_INTERVAL_R8"
+      ;;
+    16)
+      EPOCHS="$EPOCHS_R16"
+      HF_INTERVAL="$HF_INTERVAL_R16"
+      ;;
+    32)
+      EPOCHS="$EPOCHS_R32"
+      HF_INTERVAL="$HF_INTERVAL_R32"
       ;;
     *)
       echo "Unsupported response bucket: r$R, write NA and continue" >&2
