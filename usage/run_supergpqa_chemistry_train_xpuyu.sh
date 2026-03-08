@@ -43,6 +43,7 @@ LR="${LR:-5e-6}"
 LR_MIN="${LR_MIN:-5e-7}"
 WEIGHT_DECAY="${WEIGHT_DECAY:-0.1}"
 SEED="${SEED:-42}"
+TRACKING="${TRACKING:-None}"
 
 RUN_TAG="${RUN_TAG:-gb32_packon_e8}"
 TRAIN_RUN_ROOT="${TRAIN_RUN_ROOT:-/mnt/shared-storage-user/songdemin/user/guoxu/workspace/budget_assign/model_train/runs/supergpqa_${FIELD_DIR}_${RFT_MODEL_NAME}_${STUDENT_MODEL_TAG}_${RUN_TAG}}"
@@ -71,6 +72,11 @@ fi
 export TRITON_CACHE_DIR="${TRITON_CACHE_DIR:-/tmp/triton}"
 export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"
 export PYTHONPATH="$XPUYU_ROOT/interntrain:$XPUYU_ROOT:$XPUYU_ROOT/_xtuner"
+
+TRACKING_ARGS=()
+if [[ "$TRACKING" != "None" && -n "$TRACKING" ]]; then
+  TRACKING_ARGS=(--tracking "$TRACKING")
+fi
 
 for R in "${R_LIST[@]}"; do
   R="${R// /}"
@@ -151,6 +157,7 @@ for R in "${R_LIST[@]}"; do
       --work-dir "$WORK_DIR_BASE" \
       --log-interval 10 \
       --seed "$SEED" \
+      "${TRACKING_ARGS[@]}" \
       --intra-layer-micro-batch 1 \
       --use-fa3 \
       --hf-interval "$HF_INTERVAL" \
