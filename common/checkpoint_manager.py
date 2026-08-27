@@ -3,9 +3,9 @@ Checkpoint Manager - 断点续传管理
 """
 
 import json
-from typing import List, Dict, Optional, Any
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional
 
 
 class CheckpointManager:

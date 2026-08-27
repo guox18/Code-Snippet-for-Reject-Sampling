@@ -1,71 +1,46 @@
-"""
-模型配置
+"""Environment-based configuration for OpenAI-compatible endpoints.
 
-统一管理所有模型的配置信息
-用户可根据需要修改此文件
+No endpoint or credential used in the paper is stored in this repository.
+Set the variables documented in ``.env.example`` before online generation.
 """
 
-# ============================================================================
-# 推理模型配置
-# ============================================================================
+from __future__ import annotations
+
+import os
+
+
+def _integer(name: str, default: int) -> int:
+    return int(os.getenv(name, str(default)))
+
+
+def _floating(name: str, default: float) -> float:
+    return float(os.getenv(name, str(default)))
+
 
 MODEL_CONFIG = {
-    # "gptoss": {
-    #     "api_url": "http://10.102.250.84:30120/v1",
-    #     "model_name": "gptoss-120b",
-    #     "max_tokens": 8192,
-    #     "temperature": 0.8,
-    #     "reasoning_effort": "high",  # oss 模型特有参数
-    # },
-    "qwen2_5_32b": {
-        "api_url": "http://100.100.157.69:8004/v1",
-        "model_name": "qwen2_5_32b",
-        "max_tokens": 8192,
-        "temperature": 0.8,
-    },
-    "dv31": {
-        "api_url": "http://10.102.250.84:21001/v1",
-        "model_name": "dv31",
-        "max_tokens": 8192,
-        "temperature": 1.2,
-    },
-    "dv31_local": {
-        "api_url": "http://127.0.0.1:30001/v1",
-        "model_name": "dv31",
-        "max_tokens": 8192,
-        "temperature": 1.2,
-    },
-    # "r1": {
-    #     "api_url": "https://10.140.213.96:1020/dsr1/v1/",
-    #     "model_name": "deepseek",
-    #     "max_tokens": 8192,
-    #     "temperature": 0.8,
-    # },
+    "openai_compatible": {
+        "api_url": os.getenv("RS_MODEL_BASE_URL", "http://127.0.0.1:8000/v1"),
+        "model_name": os.getenv("RS_MODEL_NAME", "model"),
+        "max_tokens": _integer("RS_MODEL_MAX_TOKENS", 8192),
+        "temperature": _floating("RS_MODEL_TEMPERATURE", 1.2),
+    }
 }
-
-# ============================================================================
-# Judge 模型配置
-# ============================================================================
 
 JUDGE_MODEL_CONFIG = {
-    "api_url": "http://100.100.157.69:8004/v1",
-    "api_key": "token-abc123",  # 添加 API key
-    "model_name": "qwen2_5_32b",
-    "max_tokens": 8192,
-    "temperature": 0.8,
+    "api_url": os.getenv("RS_JUDGE_BASE_URL", "http://127.0.0.1:8001/v1"),
+    "api_key": os.getenv("RS_JUDGE_API_KEY", "EMPTY"),
+    "model_name": os.getenv("RS_JUDGE_MODEL_NAME", "judge-model"),
+    "max_tokens": _integer("RS_JUDGE_MAX_TOKENS", 16),
+    "temperature": _floating("RS_JUDGE_TEMPERATURE", 0.0),
+    "timeout": _integer("RS_JUDGE_TIMEOUT", 120),
 }
 
-
-# ============================================================================
-# 推理参数配置
-# ============================================================================
-
 INFERENCE_CONFIG = {
-    "max_retries": 3,
-    "max_workers": 128,
-    "api_key": "token-abc123",
-    "timeout": 600,
-    "save_frequency": -1,  # 每处理多少条保存一次（-1 表示禁用定期保存，只在最终保存）
-    "save_failed_items": False,  # 是否保存失败的项
-    "auto_resume": True,  # 默认自动从断点恢复（如果存在）
+    "max_retries": _integer("RS_MAX_RETRIES", 3),
+    "max_workers": _integer("RS_MAX_WORKERS", 8),
+    "api_key": os.getenv("RS_MODEL_API_KEY", "EMPTY"),
+    "timeout": _integer("RS_MODEL_TIMEOUT", 600),
+    "save_frequency": -1,
+    "save_failed_items": False,
+    "auto_resume": True,
 }

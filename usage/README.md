@@ -1,1 +1,0 @@
-run chemistry 已经成为一个通用脚本了, 其实不只是 chemistry

@@ -1,0 +1,6 @@
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":42,"question_id":"q1","judge_scores":[1,1,1,1,1,1,1,1]}
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":42,"question_id":"q2","judge_scores":[1,1,1,1,1,1,1,0]}
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":43,"question_id":"q1","judge_scores":[1,1,1,1,1,1,1,1]}
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":43,"question_id":"q2","judge_scores":[1,1,1,1,1,1,0,0]}
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":44,"question_id":"q1","judge_scores":[1,1,1,1,1,1,1,1]}
+{"domain":"ToyMath","teacher":"fixture","student":"fixture","method":"RS","r":4,"seed":44,"question_id":"q2","judge_scores":[1,1,1,1,1,1,1,1]}

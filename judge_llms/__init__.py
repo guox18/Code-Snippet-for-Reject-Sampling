@@ -8,9 +8,9 @@ Judge 模块 - 用于判断模型输出的正确性
 """
 
 from .llm_judge_snippet import (
-    llm_as_judge_function,
-    LLMJudge,
     JudgeTemplate,
+    LLMJudge,
+    llm_as_judge_function,
 )
 
 __all__ = [

@@ -4,7 +4,7 @@
 提供统一的配置管理接口
 """
 
-from .model_config import MODEL_CONFIG, INFERENCE_CONFIG, JUDGE_MODEL_CONFIG
+from .model_config import INFERENCE_CONFIG, JUDGE_MODEL_CONFIG, MODEL_CONFIG
 
 __all__ = ["MODEL_CONFIG", "INFERENCE_CONFIG", "JUDGE_MODEL_CONFIG"]
 

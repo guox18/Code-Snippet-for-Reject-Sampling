@@ -11,17 +11,17 @@ LLM as Judge - 使用 LLM 判断模型输出正确性
 
 import os
 import sys
-from typing import Dict, Any, Tuple
-from openai import OpenAI
 import threading
 from datetime import datetime
+from typing import Any, Dict, Tuple
+
+from openai import OpenAI
 
 # 添加父目录到 path 以便导入
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from config import JUDGE_MODEL_CONFIG
 from common.base_judge import BaseJudge
-
+from config import JUDGE_MODEL_CONFIG
 
 # ============================================================================
 # 配置区域 - 根据实际需求修改
@@ -99,12 +99,12 @@ class JudgeDebugger:
         output += f"🔍 Judge 调用 #{call_id} - {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
         output += f"{separator}\n\n"
 
-        output += f"📥 Judge 输入 (Input Prompt):\n"
+        output += "📥 Judge 输入 (Input Prompt):\n"
         output += f"{'-' * 80}\n"
         output += f"{judge_input}\n"
         output += f"{'-' * 80}\n\n"
 
-        output += f"📤 Judge 输出 (Output):\n"
+        output += "📤 Judge 输出 (Output):\n"
         output += f"{'-' * 80}\n"
         output += f"{judge_output}\n"
         output += f"{'-' * 80}\n\n"

@@ -5,7 +5,7 @@ Judge 基类 - 定义统一的 Judge 接口
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Tuple, Dict
+from typing import Any, Dict, Tuple
 
 
 class BaseJudge(ABC):

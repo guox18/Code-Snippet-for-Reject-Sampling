@@ -1,0 +1,32 @@
+# Framework-neutral reference for the main SFT runs.
+model:
+  chat_template: null
+  max_length: 4096
+
+training:
+  epochs: 8
+  optimizer: AdamW
+  learning_rate: 5.0e-6
+  minimum_learning_rate: 5.0e-7
+  schedule: warmup_cosine
+  weight_decay: 0.1
+  global_batch_size: 32
+  micro_batch_size: 1
+  packing: expand_soft_global
+  seeds: [42, 43, 44]
+  evaluate_checkpoint: final
+
+evaluation:
+  num_samples: 8
+  temperature: 0.7
+  metric: mean@8
+  correctness: llm_judge
+
+frameworks:
+  required: false
+  recommended:
+    - name: XTuner
+      url: https://github.com/InternLM/xtuner
+  note: >-
+    The paper used an internal wrapper built on an XTuner 0.2.0rc0 codebase.
+    This file records the public protocol rather than a bit-exact internal launcher.

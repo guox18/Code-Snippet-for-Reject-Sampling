@@ -13,8 +13,8 @@ from typing import Dict, Iterable, List, Tuple
 
 from datasets import load_dataset
 
-
 DATASET_ID = "m-a-p/SuperGPQA"
+DATASET_REVISION = "4430d4458112c7d4497fdcf94d7cc223313d6acf"
 
 
 def slugify(text: str) -> str:
@@ -72,8 +72,8 @@ def write_jsonl(records: Iterable[dict], path: Path) -> None:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def list_hierarchy(show_subfields: bool) -> None:
-    ds = load_dataset(DATASET_ID, split="train")
+def list_hierarchy(show_subfields: bool, revision: str) -> None:
+    ds = load_dataset(DATASET_ID, split="train", revision=revision)
 
     discipline_to_fields: Dict[str, Dict[str, Counter]] = defaultdict(
         lambda: defaultdict(Counter)
@@ -132,6 +132,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--field", type=str, default="Mechanics", help="Target field name")
     parser.add_argument("--seed", type=int, default=42, help="Split seed")
+    parser.add_argument(
+        "--revision",
+        default=DATASET_REVISION,
+        help="Pinned Hugging Face dataset revision",
+    )
     parser.add_argument("--train-ratio", type=float, default=0.70)
     parser.add_argument("--dev-ratio", type=float, default=0.15)
     parser.add_argument("--test-ratio", type=float, default=0.15)
@@ -158,14 +163,14 @@ def main() -> None:
     args = parse_args()
 
     if args.list_fields:
-        list_hierarchy(show_subfields=args.show_subfields)
+        list_hierarchy(show_subfields=args.show_subfields, revision=args.revision)
         return
 
     ratios = (args.train_ratio, args.dev_ratio, args.test_ratio)
     if abs(sum(ratios) - 1.0) > 1e-6:
         raise ValueError("train/dev/test ratios must sum to 1.0")
 
-    ds = load_dataset(DATASET_ID, split="train")
+    ds = load_dataset(DATASET_ID, split="train", revision=args.revision)
     all_fields = sorted(set(ds["field"]))
     field_name = resolve_field_name(all_fields, args.field)
     field_slug = slugify(field_name)
@@ -230,6 +235,7 @@ def main() -> None:
 
     manifest = {
         "dataset": DATASET_ID,
+        "dataset_revision": args.revision,
         "field": field_name,
         "field_slug": field_slug,
         "seed": args.seed,

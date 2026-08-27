@@ -3,8 +3,10 @@ Multiprocess Handler - 支持断点续传的并行处理器
 """
 
 import concurrent.futures
-from typing import List, Dict, Optional, Callable
+from typing import Callable, Dict, List, Optional
+
 from tqdm import tqdm
+
 from .checkpoint_manager import CheckpointManager
 
 

@@ -4,7 +4,7 @@
 提供多种常见的数据提取模式
 """
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 def extract_prompt_from_messages(item: Dict[str, Any]) -> str:

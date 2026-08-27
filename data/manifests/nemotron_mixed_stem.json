@@ -1,0 +1,9 @@
+{
+  "dataset": "nvidia/Nemotron-Post-Training-Dataset-v2",
+  "subset": "STEM",
+  "raw_examples": 355000,
+  "parsed_questions": 341388,
+  "split_policy": "preserve parsed order",
+  "counts": {"train_source": 324318, "validation": 1024, "test": 16046},
+  "released_content": "construction statistics only"
+}

@@ -3,7 +3,8 @@ Judge Adapter - 动态加载和适配不同的 Judge 函数
 """
 
 import importlib
-from typing import Any, Callable, Tuple, Dict
+from typing import Any, Callable, Dict, Tuple
+
 from .base_judge import normalize_judge_result
 
 

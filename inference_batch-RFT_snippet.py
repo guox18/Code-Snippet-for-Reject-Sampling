@@ -44,23 +44,24 @@ python inference_batch-RFT_snippet.py \
 可以创建自己的模块，实现提取函数，然后通过参数指定。
 """
 
-import os
-import json
 import argparse
 import concurrent.futures
+import json
+import os
 import threading
-from typing import List, Dict, Any, Iterator, Tuple, Optional
+from typing import Any, Dict, Iterator, List, Optional, Tuple
+
 from tqdm import tqdm
 
-# 导入公共模块和配置
-from config import MODEL_CONFIG, INFERENCE_CONFIG
 from common import (
-    SimpleAPIAgent,
-    JudgeAdapter,
-    SimpleCheckpointManager,
     DataProcessorAdapter,
+    JudgeAdapter,
+    SimpleAPIAgent,
+    SimpleCheckpointManager,
 )
 
+# 导入公共模块和配置
+from config import INFERENCE_CONFIG, MODEL_CONFIG
 
 # ============================================================================
 # 核心功能实现
@@ -394,7 +395,7 @@ def main():
     model_config = MODEL_CONFIG[args.model_name]
 
     print("=" * 80)
-    print(f"🚀 多 Response 生成器")
+    print("🚀 多 Response 生成器")
     print(f"📌 模型: {args.model_name}")
     print(f"📌 API URL: {model_config['api_url']}")
     print(f"📌 输入文件: {args.input_file}")
@@ -468,7 +469,7 @@ def main():
         print(f"\n📌 智能 Resume: 发现 {processed_count} 条已处理数据")
         print(f"   已处理索引: {sorted(processed_indices)}")
     else:
-        print(f"\n📌 从头开始处理")
+        print("\n📌 从头开始处理")
 
     # 统计信息
     stats = {
@@ -483,7 +484,7 @@ def main():
     }
 
     # 创建迭代器
-    print(f"\n🔄 开始处理...")
+    print("\n🔄 开始处理...")
     data_iterator = read_jsonl_iterator(
         args.input_file, start_index=0, max_items=args.num_prompts
     )
@@ -534,7 +535,7 @@ def main():
 
             # 收集结果
             with tqdm(
-                total=len(future_to_task), desc=f"处理批次", ncols=100, leave=False
+                total=len(future_to_task), desc="处理批次", ncols=100, leave=False
             ) as pbar:
                 for future in concurrent.futures.as_completed(future_to_task):
                     index, item, prompt = future_to_task[future]
@@ -640,7 +641,7 @@ def main():
     else:
         print("🎉 处理完成！")
     print("=" * 80)
-    print(f"\n📊 任务统计:")
+    print("\n📊 任务统计:")
     print(f"   总处理数: {stats['total_processed']}")
     print(
         f"   完全成功: {stats['complete']} (收集到 {args.responses_per_prompt} 个正确 response)"
@@ -654,14 +655,14 @@ def main():
     print(f"   完全失败: {stats['failed']} (没有收集到任何正确 response)")
     print(f"   早停次数: {stats['early_stopped']}")
 
-    print(f"\n📊 尝试统计:")
+    print("\n📊 尝试统计:")
     print(f"   总尝试次数: {stats['total_attempts']}")
     if stats["total_processed"] > 0:
         print(
             f"   平均每条尝试: {stats['total_attempts'] / stats['total_processed']:.2f} 次"
         )
 
-    print(f"\n📊 失败统计:")
+    print("\n📊 失败统计:")
     print(f"   API 失败总次数: {stats['total_api_failures']} ⚠️")
     print(
         f"   Judge 判定失败: {stats['total_judge_failures']} (模型输出错误，符合预期)"
@@ -669,7 +670,7 @@ def main():
 
     # API 统计
     api_stats = agent.get_stats()
-    print(f"\n📊 API 统计:")
+    print("\n📊 API 统计:")
     print(f"   总请求数: {api_stats['total_requests']}")
     print(f"   成功: {api_stats['successful_requests']}")
     print(f"   失败: {api_stats['failed_requests']}")
@@ -677,16 +678,16 @@ def main():
     print(f"   平均 tokens: {api_stats['avg_tokens']:.0f}")
     print(f"   总 tokens: {api_stats['total_tokens']}")
 
-    print(f"\n📁 输出文件:")
+    print("\n📁 输出文件:")
     print(f"   完整结果: {args.output_file}")
     print(f"   部分/失败结果: {args.partial_output_file}")
 
     # 清理断点
     if stats["failed"] == 0 and stats["partial"] == 0:
         checkpoint_manager.clear_checkpoint()
-        print(f"\n✅ 所有任务完成，已清理断点文件")
+        print("\n✅ 所有任务完成，已清理断点文件")
     else:
-        print(f"\n⚠️  存在部分成功或失败的任务，保留断点文件")
+        print("\n⚠️  存在部分成功或失败的任务，保留断点文件")
 
     print("=" * 80)
 

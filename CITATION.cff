@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this repository."
+title: "Fixed-Source Rejection Sampling"
+type: software
+version: 0.1.0
+date-released: 2026-08-27
+url: "https://github.com/guox18/Code-Snippet-for-Reject-Sampling"
+repository-code: "https://github.com/guox18/Code-Snippet-for-Reject-Sampling"
+license: MIT
+authors:
+  - family-names: Guo
+    given-names: Xu
+  - family-names: Tong
+    given-names: Jian
+  - family-names: Lu
+    given-names: Zhihui
+  - family-names: Guo
+    given-names: Qipeng
+preferred-citation:
+  type: article
+  title: "When Does Generating More Help? Disentangling Fixed-Source Synthesis from Source Expansion in Synthetic Data Scaling"
+  authors:
+    - family-names: Guo
+      given-names: Xu
+    - family-names: Tong
+      given-names: Jian
+    - family-names: Lu
+      given-names: Zhihui
+    - family-names: Guo
+      given-names: Qipeng
+  year: 2026
