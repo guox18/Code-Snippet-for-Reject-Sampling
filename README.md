@@ -79,6 +79,14 @@ The paper's public training protocol is in `configs/training_reference.yaml`.
 [XTuner](https://github.com/InternLM/xtuner) is one recommended open-source SFT
 framework, but it is not required.
 
+## Evaluation
+
+We use [GBench](https://github.com/guox18/GBench), our open-source framework for
+QA-style evaluation, to run model inference, apply LLM-judge correctness checks,
+and report metrics including mean@8. The small
+`tools/summarize_mean_at_k.py` utility in this repository remains available for
+offline aggregation of pre-recorded judge decisions.
+
 ## Released data
 
 - deterministic split specifications and counts for SuperGPQA Mathematics and Physics;

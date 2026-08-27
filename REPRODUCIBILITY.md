@@ -7,9 +7,15 @@ construction, mean@8 aggregation, reference hyperparameters, and compact RQ1
 results.
 
 It does not claim bit-exact reproduction of every paper run. The following are
-not released: internal orchestration, the internal SFT wrapper, gbench, model
-services, checkpoints, full response pools, raw evaluation logs, and temporary
-experiment scripts.
+not released: internal orchestration, the internal SFT wrapper, model services,
+checkpoints, full response pools, raw evaluation logs, and temporary experiment
+scripts.
+
+Model inference, LLM-judge correctness checks, and evaluation metrics including
+mean@8 are implemented in our separately maintained open-source evaluation
+framework, [GBench](https://github.com/guox18/GBench). The local aggregation
+utility provides a lightweight way to recompute mean@8 from pre-recorded judge
+decisions without installing the full evaluation framework.
 
 The SFT files use a common `messages` schema so that users can train with
 Transformers, XTuner, LLaMA-Factory, or another framework. XTuner is recommended
